@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 
+// --- COMPONENTE DE PROJETOS (TABLET SHOWCASE) ---
 const ProjectShowcase = ({ title, description, images, tags }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const totalImages = images.length;
@@ -18,7 +19,7 @@ const ProjectShowcase = ({ title, description, images, tags }) => {
     <div className="mb-40 group last:mb-0">
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-center text-balance">
         
-        {/* Lado Esquerdo: Info */}
+        {/* Info do Projeto */}
         <div className="lg:col-span-2 order-2 lg:order-1">
           <h3 className="text-3xl font-bold text-white mb-6 tracking-tight">{title}</h3>
           <p className="text-slate-400 leading-relaxed mb-10 text-lg">
@@ -68,21 +69,16 @@ const ProjectShowcase = ({ title, description, images, tags }) => {
           )}
         </div>
 
-        {/* Lado Direito: Container Tablet (Imagem Ocupando Tudo) */}
+        {/* Tablet Mockup (Full Image) */}
         <div className="lg:col-span-3 order-1 lg:order-2 relative flex justify-center items-center bg-slate-800/10 rounded-[3rem] p-4 md:p-10 min-h-[550px] border border-slate-800/30">
-          
-          {/* A moldura do tablet agora é o limite exato da imagem */}
           <div className="w-full max-w-[440px] aspect-[3/4] bg-slate-950 rounded-[2.8rem] shadow-2xl border-[12px] border-slate-900 overflow-hidden relative">
             <img 
               src={images[currentImageIndex]} 
               className="w-full h-full object-cover transition-opacity duration-500"
               onError={(e) => { e.target.src = "https://via.placeholder.com/600x800/0f172a/38bdf8?text=Adicione+Foto" }}
             />
-            {/* Brilho reflexivo sobre a imagem */}
             <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none"></div>
           </div>
-
-          {/* Aura de destaque atrás do tablet */}
           <div className="absolute inset-0 bg-sky-500/5 blur-[100px] rounded-full pointer-events-none"></div>
         </div>
       </div>
@@ -90,11 +86,11 @@ const ProjectShowcase = ({ title, description, images, tags }) => {
   );
 };
 
-// Estrutura de dados simplificada (Lista direta de imagens)
+// --- DADOS DOS PROJETOS ---
 const myProjects = [
   {
-    title: "Ótica Elos - Gestão Inteligente",
-    description: "Sistema completo focado na experiência do usuário e agilidade de vendas. Interface responsiva que permite ao vendedor consultar o estoque e fechar pedidos diretamente do tablet ou celular no balcão.",
+    title: "SaaS de Gestão Comercial e Inteligência Financeira",
+    description: "Solução Full Stack robusta desenvolvida para digitalizar a operação física de uma ótica. O sistema integra um PDV dinâmico com carrinho de compras, automação de documentos (PDF) e um dashboard de Business Intelligence que monitora KPIs críticos.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     images: [
         "/elos/elostab-login.png",
@@ -107,8 +103,8 @@ const myProjects = [
     ]
   },
   {
-    title: "Gestor de Gastos 321A",
-    description: "Aplicação desenvolvida para controle financeiro preciso. Foco em transformar a entrada de dados em relatórios estratégicos, permitindo uma gestão de despesas clara e eficiente em dispositivos móveis e tablets.",
+    title: "Gestor Financeiro Analítico",
+    description: "Plataforma de BI financeiro desenvolvida para converter dados brutos de consumo em inteligência estratégica. O sistema realiza conciliação automática de dívidas líquidas e gestão de saldos credores. Projetado com foco em UX responsiva.",
     tags: ["React", "SQL", "Supabase", "Financial Modules"],
     images: [
       "/gastos/gastos-login.jpg",
@@ -122,103 +118,114 @@ const myProjects = [
   }
 ];
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+// --- APP PRINCIPAL ---
+const MainApp = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
     <div className="bg-slate-900 min-h-screen text-slate-300 font-sans selection:bg-sky-500/30 overflow-x-hidden">
       
-      {/* Glow Effect de fundo */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-sky-500/10 blur-[120px] pointer-events-none z-0"></div>
       
+      {/* NAVBAR RESPONSIVA */}
       <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center text-balance">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
+          
+          {/* Nome Adaptável */}
           <span className="text-white font-bold text-lg tracking-tight group cursor-pointer uppercase">
-            Yuri<span className="text-sky-500 group-hover:text-sky-400 transition-colors italic">.Rodrigues</span>
+            <span className="block md:hidden">Y<span className="text-sky-500 italic">.R</span></span>
+            <span className="hidden md:block text-balance">Yuri<span className="text-sky-500 group-hover:text-sky-400 transition-colors italic">.Rodrigues</span></span>
           </span>
-          <div className="flex gap-8 text-sm font-medium">
+
+          {/* Nav Desktop */}
+          <div className="hidden md:flex gap-8 text-sm font-medium">
             <a href="#projects" className="hover:text-sky-400 transition-colors">Portfólio</a>
             <a href="#skills" className="hover:text-sky-400 transition-colors">Habilidades</a>
             <a href="#education" className="hover:text-white transition-colors">Formação</a>
             <a href="#contact" className="hover:text-white transition-colors">Contato</a>
           </div>
+
+          {/* Botão Menu Mobile */}
+          <button className="md:hidden text-white p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {isMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
         </div>
+
+        {/* Menu Mobile Aberto */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-slate-900/95 border-b border-slate-800 px-6 py-8 flex flex-col gap-6 animate-in slide-in-from-top duration-300">
+            <a href="#projects" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium hover:text-sky-400 transition-colors">Portfólio</a>
+            <a href="#skills" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium hover:text-sky-400 transition-colors">Habilidades</a>
+            <a href="#education" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium hover:text-sky-400 transition-colors">Formação</a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium hover:text-sky-400 transition-colors border-t border-slate-800 pt-4">Contato</a>
+          </div>
+        )}
       </nav>
 
       <main className="max-w-6xl mx-auto px-6 pt-40 relative z-10 text-balance">
         
-        {/* Hero Section Unificada */}
+        {/* HERO SECTION */}
         <section className="mb-48 relative z-10 text-balance">
-          <span className="text-sky-400 font-mono text-sm mb-6 block tracking-[0.4em] uppercase">
-            Developer & Economist
-          </span>
-          <h1 className="text-6xl md:text-8xl font-bold text-white mb-10 tracking-tighter text-balance">
-            Yuri Rodrigues
-          </h1>
-
-          <div className="max-w-4xl text-balance">
+          <span className="text-sky-400 font-mono text-sm mb-6 block tracking-[0.4em] uppercase">Developer & Economist</span>
+          <h1 className="text-6xl md:text-8xl font-bold text-white mb-10 tracking-tighter">Yuri Rodrigues</h1>
+          <div className="max-w-4xl">
             <p className="text-2xl md:text-3xl text-slate-300 leading-relaxed font-medium">
               Desenvolvedor Front-end especializado no ecossistema <span className="text-white">React</span>, unindo o rigor analítico do mestrado em <span className="text-white">Economia</span> ao desenvolvimento de interfaces de alta fidelidade. 
             </p>
             <p className="mt-8 text-lg md:text-xl text-slate-400 leading-relaxed">
               Atualmente no CAEN/UFC, foco em transformar modelos complexos em ferramentas escaláveis e dashboards inteligentes que conectam dados à experiência do usuário.
             </p>
-            
             <div className="flex gap-6 mt-12">
-              <a href="#projects" className="bg-sky-600 hover:bg-sky-500 text-white px-8 py-4 rounded-lg transition-all font-semibold uppercase text-xs tracking-widest shadow-lg shadow-sky-900/20 text-center">
-                Ver Projetos
-              </a>
-              <a href="https://github.com/YuriRodri03" target="_blank" rel="noreferrer" className="border border-slate-700 hover:border-sky-500 px-8 py-4 rounded-lg transition-all uppercase text-xs tracking-widest text-center">
-                GitHub
-              </a>
+              <a href="#projects" className="bg-sky-600 hover:bg-sky-500 text-white px-8 py-4 rounded-lg transition-all font-semibold uppercase text-xs tracking-widest shadow-lg shadow-sky-900/20 text-center">Ver Projetos</a>
+              <a href="https://github.com/YuriRodri03" target="_blank" rel="noreferrer" className="border border-slate-700 hover:border-sky-500 px-8 py-4 rounded-lg transition-all uppercase text-xs tracking-widest text-center">GitHub</a>
             </div>
           </div>
         </section>
 
-        {/* Portfólio Visual (Carrossel) */}
-        <section id="projects" className="mb-48 scroll-mt-24 text-balance">
-          <div className="flex items-center gap-4 mb-20 text-balance">
+        {/* PROJETOS */}
+        <section id="projects" className="mb-48 scroll-mt-24">
+          <div className="flex items-center gap-4 mb-20">
             <h2 className="text-2xl font-bold text-white uppercase tracking-wider">Projetos em Destaque</h2>
             <div className="h-[1px] flex-1 bg-slate-800"></div>
           </div>
-          
           {myProjects.map((project, index) => (
             <ProjectShowcase key={index} {...project} />
           ))}
         </section>
 
-        {/* Habilidades */}
+        {/* HABILIDADES */}
         <section id="skills" className="mb-48 scroll-mt-24">
-          <div className="flex items-center gap-4 mb-16 text-balance">
+          <div className="flex items-center gap-4 mb-16">
             <h2 className="text-2xl font-bold text-white uppercase tracking-wider">Habilidades</h2>
             <div className="h-[1px] flex-1 bg-slate-800"></div>
           </div>
-          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div className="relative group">
               <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-slate-800 group-hover:bg-sky-500 transition-colors"></div>
               <h3 className="text-xl font-bold text-white mb-4">Front-end</h3>
-              <p className="text-slate-400 leading-relaxed text-sm">
-                Criação de SPAs robustas com <span className="text-slate-200">React & Vite</span>, garantindo performance e interfaces responsivas com <span className="text-slate-200">Tailwind CSS</span>.
-              </p>
+              <p className="text-slate-400 leading-relaxed text-sm">Criação de SPAs robustas com <span className="text-slate-200">React & Vite</span>, garantindo interfaces responsivas com <span className="text-slate-200">Tailwind CSS</span>.</p>
             </div>
             <div className="relative group">
               <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-slate-800 group-hover:bg-sky-500 transition-colors"></div>
               <h3 className="text-xl font-bold text-white mb-4">Backend & Cloud</h3>
-              <p className="text-slate-400 leading-relaxed text-sm">
-                Arquiteturas escaláveis com <span className="text-slate-200">Node.js e Supabase</span>, integrando fluxos de dados em <span className="text-slate-200">PostgreSQL e MongoDB</span>.
-              </p>
+              <p className="text-slate-400 leading-relaxed text-sm">Arquiteturas escaláveis com <span className="text-slate-200">Node.js e Supabase</span>, integrando fluxos de dados em <span className="text-slate-200">PostgreSQL e MongoDB</span>.</p>
             </div>
             <div className="relative group">
               <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-slate-800 group-hover:bg-sky-500 transition-colors"></div>
               <h3 className="text-xl font-bold text-white mb-4">Analytics</h3>
-              <p className="text-slate-400 leading-relaxed text-sm">
-                Modelagem estatística com <span className="text-slate-200">Econometria e Stata</span> para extração de KPIs estratégicos e visualização de dados complexos.
-              </p>
+              <p className="text-slate-400 leading-relaxed text-sm">Modelagem estatística com <span className="text-slate-200">Econometria e Stata</span> para extração de KPIs estratégicos e análise de dados complexos.</p>
             </div>
           </div>
         </section>
 
-        {/* Formação Acadêmica */}
-        <section id="education" className="mb-48 scroll-mt-24 text-balance">
+        {/* FORMAÇÃO */}
+        <section id="education" className="mb-48 scroll-mt-24">
           <div className="flex items-center gap-4 mb-16">
             <h2 className="text-2xl font-bold text-white uppercase tracking-wider">Formação</h2>
             <div className="h-[1px] flex-1 bg-slate-800"></div>
@@ -227,11 +234,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <div className="group relative">
               <span className="text-sky-500 font-mono text-sm tracking-widest">2026 — PRESENTE</span>
               <h3 className="text-xl font-bold text-white mt-2">Mestrado em Economia</h3>
-              <p className="text-slate-400">CAEN / Universidade Federal do Ceará</p>
+              <p className="text-slate-400 italic">CAEN / Universidade Federal do Ceará</p>
             </div>
             <div className="group relative opacity-70 hover:opacity-100 transition-opacity">
-              <span className="text-slate-500 font-mono text-sm tracking-widest">2021 — 2025</span>
-              <h3 className="text-xl font-bold text-white mt-2 text-balance">Bacharelado em Ciências Econômicas</h3>
+              <span className="text-slate-500 font-mono text-sm tracking-widest uppercase">2021 — 2025</span>
+              <h3 className="text-xl font-bold text-white mt-2">Bacharelado em Ciências Econômicas</h3>
               <p className="text-slate-400">Universidade Federal do Ceará</p>
             </div>
             <div className="group relative opacity-70 hover:opacity-100 transition-opacity text-balance">
@@ -242,20 +249,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           </div>
         </section>
 
-        {/* Contato Final com Ícones SVG */}
-        <footer id="contact" className="py-24 border-t border-slate-800 text-center text-balance">
+        {/* FOOTER & CONTATO */}
+        <footer id="contact" className="py-24 border-t border-slate-800 text-center scroll-mt-24">
           <h2 className="text-4xl font-bold text-white mb-10 tracking-tight">Vamos construir algo juntos?</h2>
-          
-          <div className="flex flex-col items-center gap-12 text-balance">
+          <div className="flex flex-col items-center gap-12">
             <div className="flex flex-wrap justify-center gap-6">
-              <a href="mailto:yurirodriguesp.lc10@gmail.com" className="bg-white text-slate-900 px-8 py-4 rounded-xl font-bold hover:bg-sky-500 hover:text-white transition-all transform hover:-translate-y-1 uppercase text-xs tracking-widest">
-                Enviar E-mail
-              </a>
-              <a href="/Curriculo_Yuri_Rodrigues.pdf" download className="bg-slate-800 text-white px-8 py-4 rounded-xl font-bold border border-slate-700 hover:border-sky-500 transition-all transform hover:-translate-y-1 uppercase text-xs tracking-widest text-center">
-                Download CV
-              </a>
+              <a href="mailto:yurirodriguesp.lc10@gmail.com" className="bg-white text-slate-900 px-8 py-4 rounded-xl font-bold hover:bg-sky-500 hover:text-white transition-all transform hover:-translate-y-1 uppercase text-xs tracking-widest">Enviar E-mail</a>
+              <a href="/Curriculo_Yuri_Rodrigues.pdf" download className="bg-slate-800 text-white px-8 py-4 rounded-xl font-bold border border-slate-700 hover:border-sky-500 transition-all transform hover:-translate-y-1 uppercase text-xs tracking-widest text-center">Download CV</a>
             </div>
-
+            
+            {/* Sociais */}
             <div className="flex justify-center gap-10">
               <a href="https://github.com/YuriRodri03" target="_blank" rel="noreferrer" className="text-slate-500 hover:text-white transition-colors">
                 <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -268,12 +271,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               </a>
             </div>
           </div>
-          
-          <p className="mt-20 text-xs text-slate-600 font-mono tracking-widest uppercase">
-            Yuri Rodrigues © 2026
-          </p>
+          <p className="mt-20 text-xs text-slate-600 font-mono tracking-widest uppercase">Yuri Rodrigues © 2026</p>
         </footer>
       </main>
     </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <MainApp />
   </React.StrictMode>
 )
