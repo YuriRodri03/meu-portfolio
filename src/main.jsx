@@ -149,16 +149,16 @@ const ProjectShowcase = ({ category, title, description, highlights = [], tags =
 // --- DADOS DOS PROJETOS ---
 const myProjects = [
   {
-    category: "SaaS • CRM & Automação Comercial",
-    title: "Giro — Vendas e Pós-Venda no Piloto Automático",
-    description: "Plataforma desenvolvida para centralizar leads de anúncios pagos e transformar o relacionamento com clientes em receita recorrente, eliminando planilhas e cobranças manuais.",
+    category: "SaaS • Gestão Acessível para PMEs",
+    title: "Giro — Gestão Completa e Acessível para Pequenos Negócios",
+    description: "Sistema de gestão pensado para pequenos e médios empreendedores que querem profissionalizar a operação sem pagar caro por isso. Todos os dados da empresa ficam salvos direto no Google Drive do próprio cliente, reduzindo custos de infraestrutura.",
     highlights: [
-      "Funil de CRM dedicado para acompanhar leads de tráfego pago",
-      "Disparos automáticos no WhatsApp para aniversariantes e pós-venda",
-      "Operação rápida em nuvem com acesso pelo celular ou computador"
+      "Controle integrado de estoque, clientes, receitas, despesas e inadimplência",
+      "Geração automática de carnês de pagamento com QR Code de Pix",
+      "Dashboard financeiro completo com armazenamento seguro no Google Drive"
     ],
-    tags: ["React", "PWA", "Turso", "Automação WhatsApp", "Node.js"],
-    displayLabel: "giro-crm.preview",
+    tags: ["React", "Google Drive", "Carnês com Pix", "Dashboard Financeiro", "PMEs"],
+    displayLabel: "giro-gestao.preview",
     liveUrl: "https://girosystem.vercel.app/"
   },
   {
