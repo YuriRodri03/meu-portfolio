@@ -188,17 +188,17 @@ const myProjects = [
     liveUrl: "https://lojaelos.vercel.app/"
   },
   {
-    category: "Produtividade • Web App",
-    title: "Bastian — Gestão de Metas e Execução em Kanban",
-    description: "Plataforma desenhada para organizar demandas de longo prazo com clareza visual. Mantém a rotina sob controle por meio de quadros intuitivos e alertas ativos no navegador.",
+    category: "E-commerce • Loja & Gestão",
+    title: "Lua de Pijama — Loja Virtual e Sistema de Gestão",
+    description: "Solução completa que une vitrine digital para vendas online e painel administrativo sob medida. Facilita a jornada de compra do cliente enquanto centraliza catálogo, pedidos e operação em um só lugar.",
     highlights: [
-      "Quadro Kanban por status para acompanhar o avanço de cada entrega",
-      "Notificações Web Push para lembrar prazos sem depender de e-mail",
-      "Interface leve, rápida e responsiva para uso diário"
+      "Vitrine online responsiva pensada para conversão no celular e computador",
+      "Gestão integrada de catálogo, produtos e acompanhamento de pedidos",
+      "Operação centralizada para agilizar o atendimento e evitar retrabalho manual"
     ],
-    tags: ["React", "Tailwind CSS", "Web Push", "Kanban", "Vercel"],
-    displayLabel: "bastian-app.preview",
-    liveUrl: "https://usebastian.vercel.app/"
+    tags: ["React", "E-commerce", "Sistema de Gestão", "Tailwind CSS", "Vercel"],
+    displayLabel: "lua-de-pijama.preview",
+    liveUrl: "https://lua-de-pijama.vercel.app/"
   },
   {
     category: "Finanças • Conciliação Inteligente",
