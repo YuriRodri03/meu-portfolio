@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 
-// --- COMPONENTE DE PROJETOS (LIVE TABLET PREVIEW - SOMENTE VISUALIZAÇÃO) ---
+// --- COMPONENTE DE PROJETOS (LIVE TABLET PREVIEW) ---
 const ProjectShowcase = ({
   category,
   title,
@@ -10,7 +10,8 @@ const ProjectShowcase = ({
   highlights = [],
   tags = [],
   liveUrl,
-  displayLabel = "sistema-demonstracao.app"
+  displayLabel = "sistema-demonstracao.app",
+  readOnly = false
 }) => {
   const [isLoading, setIsLoading] = useState(Boolean(liveUrl));
   const [reloadKey, setReloadKey] = useState(0);
@@ -84,7 +85,7 @@ const ProjectShowcase = ({
           </div>
         </div>
 
-        {/* Lado Direito: Tablet com Site ao Vivo (Somente Visualização) */}
+        {/* Lado Direito: Tablet com Site ao Vivo */}
         <div className="lg:col-span-3 order-1 lg:order-2 flex flex-col items-center">
           <div className="relative flex justify-center items-center bg-white rounded-[2.5rem] p-4 md:p-9 border border-slate-200/90 shadow-sm w-full overflow-hidden">
             {/* Brilho sutil azul atrás do tablet */}
@@ -138,18 +139,20 @@ const ProjectShowcase = ({
                       key={reloadKey}
                       src={liveUrl}
                       title={`Prévia visual de ${title}`}
-                      tabIndex={-1}
-                      className="w-full h-full border-0 bg-white pointer-events-none select-none"
+                      tabIndex={readOnly ? -1 : 0}
+                      className={`w-full h-full border-0 bg-white ${readOnly ? 'pointer-events-none select-none' : ''}`}
                       loading="lazy"
                       onLoad={() => setIsLoading(false)}
-                      sandbox="allow-scripts allow-same-origin"
+                      sandbox={readOnly ? "allow-scripts allow-same-origin" : "allow-scripts allow-same-origin allow-forms"}
                     />
 
-                    {/* Camada transparente que bloqueia cliques e interações */}
-                    <div
-                      className="absolute inset-0 z-20 bg-transparent cursor-default"
-                      aria-hidden="true"
-                    />
+                    {/* Película ativa apenas se readOnly: true for definido no projeto */}
+                    {readOnly && (
+                      <div
+                        className="absolute inset-0 z-20 bg-transparent cursor-default"
+                        aria-hidden="true"
+                      />
+                    )}
                   </>
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-gradient-to-b from-[#111A2E] to-[#0B1120]">
@@ -167,7 +170,9 @@ const ProjectShowcase = ({
 
           {liveUrl && (
             <p className="text-[11px] font-mono text-slate-400 mt-4 tracking-wide text-center">
-              Prévia visual ao vivo (somente leitura) — solicite uma demonstração para testar.
+              {readOnly
+                ? "Prévia visual (somente leitura) — solicite uma demonstração para testar."
+                : "Prévia interativa — role e navegue diretamente dentro da tela acima."}
             </p>
           )}
         </div>
